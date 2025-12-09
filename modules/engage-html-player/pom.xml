@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <artifactId>opencast-engage-html-player</artifactId>
+  <packaging>bundle</packaging>
+  <name>Opencast :: engage-html-player</name>
+
+  <parent>
+    <groupId>org.opencastproject</groupId>
+    <artifactId>base</artifactId>
+    <version>16-SNAPSHOT</version> <!-- Match your Opencast version -->
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+  <build>
+    <plugins>
+
+      <!-- Copy static files into classpath so they are bundled -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-static-html</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${basedir}/target/classes/ui/</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>src/main/resources/ui</directory>
+                  <includes>
+                    <include>**</include>
+                  </includes>
+                  <filtering>false</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Checkstyle disabled -->
+      <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-checkstyle-plugin</artifactId>
+      <executions>
+        <execution>
+          <id>default</id>
+          <phase>none</phase>
+        </execution>
+      </executions>
+      <configuration>
+        <skip>true</skip>
+      </configuration>
+      </plugin>
+
+      <!-- Bundle the UI as a web resource served at /html5player/ui/ -->
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <extensions>true</extensions>
+        <configuration>
+          <instructions>
+            <Private-Package>ui.*</Private-Package>
+            <Http-Alias>/html5player/ui</Http-Alias>
+            <Http-Classpath>/ui</Http-Classpath>
+            <Http-Welcome>watch.html</Http-Welcome>
+          </instructions>
+        </configuration>
+      </plugin>
+
+    </plugins>
+  </build>
+
+</project>

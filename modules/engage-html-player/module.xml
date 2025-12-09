@@ -1,0 +1,6 @@
+<module>
+  <id>engage-html-player</id>
+  <name>HTML5 Video Player</name>
+  <description>A lightweight HTML5 player replacing Paella.</description>
+  <category>engage</category>
+</module>

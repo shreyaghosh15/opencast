@@ -43,7 +43,7 @@ http://localhost:7070/engage/ui/index.html
 If Paella Player 7 is not the default player in your Opencast settings, you can access it using the following URL:
 
 ```other
-http://localhost:7070/paella7/ui/watch.html?id=the-video-identifier
+http://localhost:7070/html5player/ui/watch.html?id=the-video-identifier
 ```
 
 ### Paella Player configuration
@@ -51,7 +51,7 @@ http://localhost:7070/paella7/ui/watch.html?id=the-video-identifier
 The configuration files and their resources are located outside the Paella Player 7 module, in this location:
 
 ```sh
-[opencast-root]/etc/ui-config/mh_default_org/paella7
+[opencast-root]/etc/ui-config/mh_default_org/html5player
 ```
 
 ### Check Paella Player code

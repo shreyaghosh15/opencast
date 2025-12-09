@@ -25,7 +25,7 @@ import { test, clickToStartVideo, pauseVideo, playerInstanceStr } from './utils'
 test.describe('Player URL query parameters', () => {
 
   test('Without additional query parameters', async ({ page }) => {
-    await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
+    await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
     await clickToStartVideo(page);
     await pauseVideo(page);
     await page.waitForTimeout(1000);
@@ -37,7 +37,7 @@ test.describe('Player URL query parameters', () => {
   });
 
   test('Check time param in URL and seek: ?time=10s', async ({ page }) => {
-    await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&time=10s');
+    await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&time=10s');
     await clickToStartVideo(page);
     await pauseVideo(page);
     await page.waitForTimeout(5000);
@@ -46,7 +46,7 @@ test.describe('Player URL query parameters', () => {
   });
 
   test('Check trimming param in URL: ?trimming=5s;20s', async ({ page }) => {
-    await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&trimming=5s;20s');
+    await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&trimming=5s;20s');
     await clickToStartVideo(page);
     await pauseVideo(page);
     await page.waitForTimeout(5000);
@@ -61,7 +61,7 @@ test.describe('Player URL query parameters', () => {
   });
 
   test('Check time param in URL and seek: &start=5&end=20', async ({ page }) => {
-    await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&start=5&end=20');
+    await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&start=5&end=20');
     await clickToStartVideo(page);
     await pauseVideo(page);
     await page.waitForTimeout(5000);
@@ -77,7 +77,7 @@ test.describe('Player URL query parameters', () => {
   });
 
   // test('Check captions param in URL: ?captions=<lang>', async ({ page }) => {
-  //   await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&captions=en');
+  //   await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest&captions=en');
   //   await clickToStartVideo(page);
   //   await pauseVideo(page);
   //   await page.waitForTimeout(5000);

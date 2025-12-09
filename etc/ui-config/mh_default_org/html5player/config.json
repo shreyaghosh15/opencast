@@ -1,0 +1,38 @@
+
+{
+  "enabled": true,
+  "player": {
+    "type": "html5",
+    "path": "/html5player/ui/watch.html",
+    "label": "HTML5 Video Player",
+    "description": "simple html video player",
+    "defaultPreview": {
+      "landscape": "default_preview_landscape.jpg",
+      "portrait": "default_preview_portrait.jpg"
+    }
+  },
+  "defaultLanguage": "en",
+  "logLevel": "INFO",
+
+  "video": {
+    "autoplay": false,
+    "muted": false,
+    "controls": true,
+    "width": 640,
+    "height": 360,
+    "formats": [
+      { "type": "video/mp4", "enabled": true },
+      { "type": "video/webm", "enabled": true },
+      { "type": "video/ogg", "enabled": true }
+    ]
+  },
+
+  "preview": {
+    "defaultImage": "/ui-config/html5player/default_preview_landscape.jpg"
+  },
+
+  "features": {
+    "restoreVolume": true,
+    "restorePlaybackRate": true
+  }
+}

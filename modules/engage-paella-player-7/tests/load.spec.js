@@ -22,11 +22,11 @@ import { expect } from '@playwright/test';
 import { test, clickToStartVideo } from './utils';
 
 test('Has the correct title', async ({ page }) => {
-  await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
+  await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
   await expect(page).toHaveTitle('Strong river flowing down the forest - No series | Opencast');
 });
 
 test('Video is loaded', async ({ page }) => {
-  await page.goto('/paella7/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
+  await page.goto('/html5player/ui/watch.html?id=ID-strong-river-flowing-down-the-green-forest');
   await clickToStartVideo(page);
 });

@@ -1,4 +1,4 @@
-/*
+/**
  * Licensed to The Apereo Foundation under one or more contributor license
  * agreements. See the NOTICE file distributed with this work for additional
  * information regarding copyright ownership.
@@ -18,6 +18,7 @@
  * the License.
  *
  */
+/*
 import { applyOpencastTheme } from './default-theme.js';
 import { PaellaOpencast } from './js/PaellaOpencast.js';
 
@@ -32,4 +33,19 @@ window.onload = async () => {
   catch(error){
     paella.log.error(error);
   }
+};*/
+
+window.onload = function () {
+  // Extract video URL from query parameters or construct dynamically
+  const urlParams = new URLSearchParams(window.location.search);
+  const mediaUrl = urlParams.get('media') || '/engage/player/Big_Buck_Bunny.mp4'; // fallback
+
+  const video = document.createElement('video');
+  video.controls = true;
+  video.autoplay = true;
+  video.style.width = '100%';
+  video.innerHTML = `<source src="${mediaUrl}" type="video/mp4">Your browser does not support HTML5 video.`;
+
+  document.body.innerHTML = ''; // Clear Paella layout
+  document.body.appendChild(video);
 };

@@ -395,8 +395,8 @@
             </Import-Package>
             <Private-Package>
               webapp.*,
-              org.opencastproject.adminui.util,
-              org.opencastproject.adminui.exception
+              <!-- org.opencastproject.adminui.util,
+              org.opencastproject.adminui.exception -->
             </Private-Package>
             <Export-Package>
               org.opencastproject.adminui.api;version=${project.version},

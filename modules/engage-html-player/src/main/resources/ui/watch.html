@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML5 Player</title>
+</head>
+<body>
+  <video id="video" controls preload="metadata" width="100%">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <script>
+    console.log("Inside engage-html-player module");
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    console.log("Episode ID =", id);
+
+    if (!id) {
+      document.body.innerHTML = "<p>No episode ID provided.</p>";
+      throw new Error("Missing ?id= parameter in URL");
+    }
+
+   fetch(`/search/episode.json?id=${id}`)
+  .then(res => res.json())
+  .then(data => {
+    console.log("Metadata JSON:", data);
+
+    
+    let result = data.result;
+    if (Array.isArray(result)) {
+      result = result[0];
+    }
+
+    if (!result) {
+      document.body.innerHTML = "<p>No search result for this episode ID.</p>";
+      return;
+    }
+
+    const mp = result.mediapackage;
+    if (!mp || !mp.media) {
+      document.body.innerHTML = "<p>No mediapackage media found.</p>";
+      return;
+    }
+
+    
+    const tracks = Array.isArray(mp.media.track)
+      ? mp.media.track
+      : [mp.media.track];
+
+    console.log("Extracted tracks:", tracks);
+
+    const videoElement = document.getElementById("video");
+    let foundTrack = false;
+
+    for (const track of tracks) {
+      if (track?.url && track?.mimetype?.startsWith("video/")) {
+        const source = document.createElement("source");
+        source.src = new URL(track.url, window.location.origin).href;
+        source.type = track.mimetype;
+        videoElement.appendChild(source);
+        foundTrack = true;
+      }
+    }
+
+    if (!foundTrack) {
+      document.body.innerHTML = "<p>No playable video tracks found.</p>";
+      return;
+    }
+
+    videoElement.load();
+    videoElement.play().catch(() => {
+      console.warn("Autoplay blocked by browser; user must click play.");
+    });
+  })
+  .catch(err => {
+    console.error("Error loading video metadata:", err);
+    document.body.innerHTML = "<p>Error loading video.</p>";
+  });
+
+  </script>
+</body>
+</html>

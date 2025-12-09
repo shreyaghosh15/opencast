@@ -65,7 +65,7 @@ module.exports = defineConfig({
   webServer: {
     // command: 'npm run testenv:dev',
     command: 'npm run dev',
-    url: 'http://127.0.0.1:7070/paella7/ui/watch.html',
+    url: 'http://127.0.0.1:7070/html5player/ui/watch.html',
     reuseExistingServer: !process.env.CI,
   },
 });
