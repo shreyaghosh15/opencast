@@ -23,6 +23,7 @@ package org.opencastproject.index.service.impl.util;
 
 import org.opencastproject.elasticsearch.index.objects.event.Event;
 import org.opencastproject.list.api.ResourceListQuery;
+import org.opencastproject.mediapackage.MediaPackage;
 import org.opencastproject.mediapackage.Publication;
 import org.opencastproject.metadata.dublincore.DublinCore;
 import org.opencastproject.metadata.dublincore.DublinCoreMetadataCollection;
@@ -76,6 +77,28 @@ public final class EventUtils {
   }
 
   /**
+   * Loads the metadata for the given event and stored episode dublin core catalog.
+   *
+   * @param event
+   *          the source {@link Event}
+   * @param eventCatalogUIAdapter
+   *          the catalog definition
+   * @param mediaPackage
+   *          the event mediapackage whose episode dublin core should be used to populate custom fields
+   * @return a {@link DublinCoreMetadataCollection} instance with all the event metadata
+   *
+   * @throws ParseException
+   */
+  public static DublinCoreMetadataCollection getEventMetadataWithStoredValues(
+      Event event, EventCatalogUIAdapter eventCatalogUIAdapter, MediaPackage mediaPackage
+  ) throws ParseException {
+    DublinCoreMetadataCollection eventMetadata = new DublinCoreMetadataCollection(eventCatalogUIAdapter.getRawFields());
+    setEventMetadataValues(event, eventMetadata);
+    copyStoredMetadataValues(eventMetadata, eventCatalogUIAdapter, mediaPackage);
+    return eventMetadata;
+  }
+
+  /**
    * Loads the metadata for the given event
    *
    * @param event
@@ -95,6 +118,55 @@ public final class EventUtils {
         eventCatalogUIAdapter.getRawFields(collectionQueryOverride));
     setEventMetadataValues(event, eventMetadata);
     return eventMetadata;
+  }
+
+  /**
+   * Loads the metadata for the given event and stored episode dublin core catalog.
+   *
+   * @param event
+   *          the source {@link Event}
+   * @param eventCatalogUIAdapter
+   *          the catalog definition
+   * @param mediaPackage
+   *          the event mediapackage whose episode dublin core should be used to populate custom fields
+   * @param collectionQueryOverride
+   *          a custom list provider query mapped to every metadata field
+   *
+   * @return a {@link DublinCoreMetadataCollection} instance with all the event metadata
+   *
+   * @throws ParseException
+   */
+  public static DublinCoreMetadataCollection getEventMetadataWithStoredValues(
+      Event event,
+      EventCatalogUIAdapter eventCatalogUIAdapter,
+      MediaPackage mediaPackage,
+      Map<String, ResourceListQuery> collectionQueryOverrides
+  ) throws ParseException {
+    DublinCoreMetadataCollection eventMetadata = collectionQueryOverrides == null
+        ? new DublinCoreMetadataCollection(eventCatalogUIAdapter.getRawFields())
+        : new DublinCoreMetadataCollection(eventCatalogUIAdapter.getRawFields(collectionQueryOverrides));
+    setEventMetadataValues(event, eventMetadata);
+    copyStoredMetadataValues(eventMetadata, eventCatalogUIAdapter, mediaPackage);
+    return eventMetadata;
+  }
+
+  private static void copyStoredMetadataValues(
+      DublinCoreMetadataCollection eventMetadata,
+      EventCatalogUIAdapter eventCatalogUIAdapter,
+      MediaPackage mediaPackage
+  ) {
+    if (mediaPackage == null) {
+      return;
+    }
+
+    // Copy values from the stored episode dublin core so custom common fields survive round-trips.
+    DublinCoreMetadataCollection storedMetadata = eventCatalogUIAdapter.getFields(mediaPackage);
+    for (MetadataField field : eventMetadata.getFields()) {
+      MetadataField storedField = storedMetadata.getOutputFields().get(field.getOutputID());
+      if (storedField != null) {
+        field.setValue(storedField.getValue());
+      }
+    }
   }
 
   /**

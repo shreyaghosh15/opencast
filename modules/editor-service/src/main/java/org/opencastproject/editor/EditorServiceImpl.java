@@ -1186,8 +1186,8 @@ public class EditorServiceImpl implements EditorService {
 
     DublinCoreMetadataCollection metadataCollection = null;
     try {
-      metadataCollection = EventUtils.getEventMetadata(event,
-              index.getCommonEventCatalogUIAdapter());
+      metadataCollection = EventUtils.getEventMetadataWithStoredValues(event,
+              index.getCommonEventCatalogUIAdapter(), mediaPackage);
     } catch (Exception e) {
       errorExit("Unable to retrieve event metadata", mediaPackageId, ErrorStatus.UNKNOWN);
     }

@@ -71,5 +71,12 @@
             "All Rights Reserved": "All Rights Reserved"
         },
         "type": "text"
+    },
+    {
+        "id": "backgroundColor",
+        "readOnly": false,
+        "value": "",
+        "label": "Custom background colour (#RRGGBB)",
+        "type": "text"
     }
 ]

@@ -146,6 +146,14 @@
       "type": "text",
       "value": "",
       "required": false
+    },
+    {
+      "readOnly": false,
+      "id": "backgroundColor",
+      "label": "Custom background colour (#RRGGBB)",
+      "type": "text",
+      "value": "",
+      "required": false
     }
   ],
   "merged": [

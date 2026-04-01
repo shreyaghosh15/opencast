@@ -16,6 +16,9 @@
           "type": "keyword",
           "copy_to": "fulltext"
         },
+        "backgroundColor": {
+          "type": "keyword"
+        },
         "contributor": {
           "type": "keyword",
           "copy_to": "fulltext"

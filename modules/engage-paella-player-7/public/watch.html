@@ -6,10 +6,19 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paella Player 7</title>
+  <script>
+    document.documentElement.style.removeProperty('--video-container-background-color');
+    document.documentElement.style.removeProperty('--base-video-rect-background-color');
+  </script>
   <script defer src="paella-player.js"></script>
   <!-- Cookie Consent by TermsFeed https://www.TermsFeed.com -->
   <script type="text/javascript" src="cookie-consent/4.1.0/cookie-consent.js" charset="UTF-8"></script>
   <style>
+    :root {
+      --video-container-background-color: #ffffff;
+      --base-video-rect-background-color: #ffffff;
+    }
+
     #player-container {
       position: relative;
       font-family: roboto;

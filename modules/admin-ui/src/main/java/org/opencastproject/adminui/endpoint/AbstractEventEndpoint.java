@@ -1235,23 +1235,23 @@ public abstract class AbstractEventEndpoint {
       return notFound("Cannot find an event with id '%s'.", eventId);
     Event event = optEvent.get();
     MetadataList metadataList = new MetadataList();
+    MediaPackage mediaPackage;
+
+    try {
+      mediaPackage = getIndexService().getEventMediapackage(event);
+    } catch (IndexServiceException e) {
+      if (e.getCause() instanceof NotFoundException) {
+        return notFound("Cannot find data for event %s", eventId);
+      } else if (e.getCause() instanceof UnauthorizedException) {
+        return Response.status(Status.FORBIDDEN).entity("Not authorized to access " + eventId).build();
+      }
+      logger.error("Internal error when trying to access metadata for " + eventId, e);
+      return serverError();
+    }
 
     // Load extended metadata
     List<EventCatalogUIAdapter> extendedCatalogUIAdapters = getIndexService().getExtendedEventCatalogUIAdapters();
     if (!extendedCatalogUIAdapters.isEmpty()) {
-      MediaPackage mediaPackage;
-      try {
-        mediaPackage = getIndexService().getEventMediapackage(event);
-      } catch (IndexServiceException e) {
-        if (e.getCause() instanceof NotFoundException) {
-          return notFound("Cannot find data for event %s", eventId);
-        } else if (e.getCause() instanceof UnauthorizedException) {
-          return Response.status(Status.FORBIDDEN).entity("Not authorized to access " + eventId).build();
-        }
-        logger.error("Internal error when trying to access metadata for " + eventId, e);
-        return serverError();
-      }
-
       for (EventCatalogUIAdapter extendedCatalogUIAdapter : extendedCatalogUIAdapters) {
         metadataList.add(extendedCatalogUIAdapter, extendedCatalogUIAdapter.getFields(mediaPackage));
       }
@@ -1261,8 +1261,8 @@ public abstract class AbstractEventEndpoint {
     // We do this after extended metadata because we want to overwrite any extended metadata adapters with the same
     // flavor instead of the other way around.
     EventCatalogUIAdapter eventCatalogUiAdapter = getIndexService().getCommonEventCatalogUIAdapter();
-    DublinCoreMetadataCollection metadataCollection = eventCatalogUiAdapter.getRawFields(getCollectionQueryOverrides());
-    EventUtils.setEventMetadataValues(event, metadataCollection);
+    DublinCoreMetadataCollection metadataCollection =
+        getCommonEventMetadata(event, mediaPackage, eventCatalogUiAdapter);
     metadataList.add(eventCatalogUiAdapter, metadataCollection);
 
     // remove series with empty titles from the collection of the isPartOf field as these can't be converted to json
@@ -1291,6 +1291,13 @@ public abstract class AbstractEventEndpoint {
       collectionQueryOverrides.put(DublinCore.PROPERTY_IS_PART_OF.getLocalName(), seriesListQuery);
     }
     return collectionQueryOverrides;
+  }
+
+  private DublinCoreMetadataCollection getCommonEventMetadata(
+      Event event, MediaPackage mediaPackage, EventCatalogUIAdapter eventCatalogUiAdapter
+  ) throws ParseException {
+    return EventUtils.getEventMetadataWithStoredValues(event, eventCatalogUiAdapter, mediaPackage,
+        getCollectionQueryOverrides());
   }
 
   @POST  // use POST instead of GET because of a possibly long list of ids
@@ -1351,9 +1358,9 @@ public abstract class AbstractEventEndpoint {
 
       // collect metadata
       EventCatalogUIAdapter eventCatalogUiAdapter = getIndexService().getCommonEventCatalogUIAdapter();
-      DublinCoreMetadataCollection metadataCollection = eventCatalogUiAdapter.getRawFields(
-              getCollectionQueryOverrides());
-      EventUtils.setEventMetadataValues(event, metadataCollection);
+      MediaPackage mediaPackage = getIndexService().getEventMediapackage(event);
+      DublinCoreMetadataCollection metadataCollection =
+              getCommonEventMetadata(event, mediaPackage, eventCatalogUiAdapter);
       collectedMetadata.add(metadataCollection);
 
       eventsMerged.add(eventId);

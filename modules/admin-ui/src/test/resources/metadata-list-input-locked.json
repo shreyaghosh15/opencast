@@ -157,6 +157,14 @@
             "label":"EVENTS.EVENTS.DETAILS.METADATA.SOURCE",
             "type":"text",
             "required":false
+         },
+         {
+            "id":"backgroundColor",
+            "readOnly":true,
+            "value":"",
+            "label":"Custom background colour (#RRGGBB)",
+            "type":"text",
+            "required":false
          }
       ]
    }

@@ -153,6 +153,7 @@ function getMetadata(episode, config) {
     title: ensureSingle(dc?.title),
     subject: ensureSingle(dc?.subject),
     description: ensureArray(dc?.description),
+    backgroundColor: ensureSingle(dc?.backgroundColor),
     language: ensureSingle(dc?.language),
     rights: ensureArray(dc?.rightsHolder),
     license: ensureSingle(dc?.license),

@@ -35,7 +35,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * This handler listens for changes to episodes. Whenever a change is done, this is propagated to OAI-PMH.
+ * This handler listens for changes to episodes and propagates them to dependent services.
  */
 @Component(
     immediate = true,
@@ -50,6 +50,7 @@ public class ConductingEpisodeUpdatedEventHandler implements AssetManagerUpdateH
 
   private static final Logger logger = LoggerFactory.getLogger(ConductingEpisodeUpdatedEventHandler.class);
 
+  private SearchEpisodeUpdatedEventHandler searchEpisodeUpdatedEventHandler;
   private OaiPmhUpdatedEventHandler oaiPmhUpdatedEventHandler;
 
   @Activate
@@ -70,11 +71,18 @@ public class ConductingEpisodeUpdatedEventHandler implements AssetManagerUpdateH
     }
     AssetManagerItem.TakeSnapshot snapshotItem = (AssetManagerItem.TakeSnapshot) messageItem;
     if (AssetManagerItem.Type.Update.equals(snapshotItem.getType())) {
+      searchEpisodeUpdatedEventHandler.handleEvent(snapshotItem);
       // the OAI-PMH handler is a dynamic dependency
       if (oaiPmhUpdatedEventHandler != null) {
         oaiPmhUpdatedEventHandler.handleEvent(snapshotItem);
       }
     }
+  }
+
+  /** OSGi DI callback. */
+  @Reference
+  public void setSearchEpisodeUpdatedEventHandler(SearchEpisodeUpdatedEventHandler h) {
+    this.searchEpisodeUpdatedEventHandler = h;
   }
 
   /**

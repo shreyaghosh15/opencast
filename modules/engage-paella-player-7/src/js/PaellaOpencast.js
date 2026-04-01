@@ -74,6 +74,30 @@ export function getUrlFromOpencastPaella(url) {
   return getUrlFromBase(base, url);
 }
 
+function normalizeBackgroundColor(color) {
+  const trimmedColor = typeof color === 'string' ? color.trim() : '';
+  return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmedColor)
+    ? trimmedColor
+    : null;
+}
+
+function applyBackgroundColor(color) {
+  const validColor = normalizeBackgroundColor(color);
+  if (!validColor) {
+    document.documentElement.style.removeProperty('--video-container-background-color');
+    document.documentElement.style.removeProperty('--base-video-rect-background-color');
+    return false;
+  }
+
+  document.documentElement.style.setProperty('--video-container-background-color', validColor);
+  document.documentElement.style.setProperty('--base-video-rect-background-color', validColor);
+  return true;
+}
+
+// Clear any inline override immediately so a previous event color does not flash
+// before the current event metadata has loaded.
+applyBackgroundColor(null);
+
 
 function myWebsiteCheckConsentFunction(type) {
   const cookie_consent_level = utils.getCookie('cookie_consent_level');
@@ -113,6 +137,8 @@ const initParams = {
   },
 
   loadVideoManifest: async function (url, config, player) {
+    applyBackgroundColor(null);
+
     const redirectToAuthPage = async () => {
       location.href = getUrlFromOpencastPaella('auth.html?redirect=' + encodeURIComponent(window.location.href));
       // Create a loader spinner.
@@ -190,6 +216,7 @@ const initParams = {
     const videoTitle = data?.metadata?.title ?? 'Unknown video title';
     const seriesTitle = data?.metadata?.seriestitle ?? 'No series';
     document.title = `${videoTitle} - ${seriesTitle} | Opencast`;
+    applyBackgroundColor(data?.metadata?.backgroundColor);
 
     // userracking service removed from opencast?
     // Load stats
